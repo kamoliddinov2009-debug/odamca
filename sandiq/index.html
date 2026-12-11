@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandiq.uz — Ombor boshqaruvi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 48 48" aria-label="Sandiq logo">
+          <path d="M7 15 24 6l17 9-17 9-17-9Z" fill="#42B8FF"/>
+          <path d="M7 15v19l17 9V24L7 15Z" fill="#1678D2"/>
+          <path d="M41 15v19l-17 9V24l17-9Z" fill="#795CFF"/>
+          <path d="m16 20 8 4 8-4" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Sandiq<span>.uz</span></div>
+        <div class="brand-caption">SMART WAREHOUSE</div>
+      </div>
+    </div>
+
+    <div class="sidebar-label">ASOSIY</div>
+    <nav class="navigation">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="products"><span>▤</span> Mahsulotlar</button>
+      <button class="nav-item" data-page="customers"><span>♙</span> Mijozlar</button>
+      <button class="nav-item" data-page="suppliers"><span>♧</span> Yetkazib beruvchilar</button>
+      <button class="nav-item" data-page="cash"><span>💰</span> Kassa</button>
+      <button class="nav-item" data-page="debts"><span>📋</span> Qarzdorlik</button>
+      <button class="nav-item" data-page="reports"><span>▥</span> Hisobotlar</button>
+    </nav>
+
+    <div class="sidebar-label">TIZIM</div>
+    <nav class="navigation">
+      <button class="nav-item" data-page="plans"><span>✦</span> Tariflar</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Sozlamalar</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="plan-card">
+        <div class="plan-icon">✦</div>
+        <strong>Premium imkoniyatlar</strong>
+        <p>Sandiq.uz bilan biznesingizni boshqaring.</p>
+        <button id="premiumBtn">Batafsil →</button>
+      </div>
+      <div class="sidebar-version">Sandiq.uz v1.0.0</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <div>
+          <div class="top-title" id="pageTitle">Dashboard</div>
+          <div class="breadcrumb">Bosh sahifa / <span id="breadcrumb">Dashboard</span></div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="search-box">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Qidirish...">
+          <kbd>Ctrl K</kbd>
+        </div>
+        <button class="icon-button" id="themeToggle" title="Dizaynni almashtirish">☼</button>
+        <button class="icon-button notification" title="Bildirishnomalar">♧</button>
+
+        <div class="profile-wrap">
+          <button class="profile-button" id="profileButton">
+            <div class="avatar" id="topAvatar">J</div>
+            <div class="profile-short">
+              <strong id="topName">Administrator</strong>
+              <small>Super Admin</small>
+            </div>
+            <span>⌄</span>
+          </button>
+
+          <div class="profile-menu hidden" id="profileMenu">
+            <div class="profile-menu-head">
+              <div class="avatar large" id="menuAvatar">J</div>
+              <div>
+                <strong id="menuName">Administrator</strong>
+                <small id="menuEmail">admin@sandiq.uz</small>
+              </div>
+            </div>
+            <button id="openProfile">♙ Profilim</button>
+            <button data-page="settings">⚙ Sozlamalar</button>
+            <button id="logoutButton" class="logout">↪ Chiqish</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <!-- DASHBOARD -->
+      <div class="page" id="dashboardPage">
+        <div class="welcome-row">
+          <div>
+            <h1>Xush kelibsiz, <span id="welcomeName">Administrator</span>!</h1>
+            <p>Bugungi biznesingiz holati bilan tanishing.</p>
+          </div>
+          <div class="date-pill" id="todayDate"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top"><span>Jami mahsulotlar</span><span class="stat-icon blue">▤</span></div>
+            <div class="stat-number" id="statProducts">0</div>
+            <small>Ro‘yxatdagi mahsulotlar</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>Omborlar soni</span><span class="stat-icon purple">▦</span></div>
+            <div class="stat-number" id="statWarehouses">1</div>
+            <small>Faol omborlar</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>Ombor qiymati</span><span class="stat-icon green">◈</span></div>
+            <div class="stat-number" id="statValue">0 so‘m</div>
+            <small>Mahsulotlar tannarxi bo‘yicha</small>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span>Bugungi savdolar</span><span class="stat-icon orange">↗</span></div>
+            <div class="stat-number" id="statSales">0 so‘m</div>
+            <small>Bugungi tushum</small>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Ombor holati</h2>
+            <p>Mahsulotlaringiz haqida qisqacha ma’lumot</p>
+          </div>
+          <button class="outline-button" data-go="products">Barcha mahsulotlar →</button>
+        </div>
+
+        <div class="overview-grid">
+          <div class="panel">
+            <h3>Mahsulotlar holati</h3>
+            <div class="status-row"><span class="status-dot green-dot"></span><span>Mavjud mahsulotlar</span><strong id="availableCount">0</strong></div>
+            <div class="status-row"><span class="status-dot orange-dot"></span><span>Kam qolgan</span><strong id="lowCount">0</strong></div>
+            <div class="status-row"><span class="status-dot red-dot"></span><span>Tugagan</span><strong id="outCount">0</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="stockProgress"></div></div>
+            <small class="muted">Mavjud mahsulotlar ulushi</small>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><h3>Tezkor amallar</h3></div>
+            <div class="quick-grid">
+              <button class="quick-action" id="quickAdd"><span class="quick-icon blue">＋</span><strong>Mahsulot qo‘shish</strong></button>
+              <button class="quick-action" data-go="products"><span class="quick-icon purple">▤</span><strong>Mahsulotlar</strong></button>
+              <button class="quick-action" data-go="customers"><span class="quick-icon green">♙</span><strong>Mijozlar</strong></button>
+              <button class="quick-action" data-go="reports"><span class="quick-icon orange">▥</span><strong>Hisobotlar</strong></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><h2>So‘nggi mahsulotlar</h2><p>Oxirgi qo‘shilgan mahsulotlar</p></div>
+          <button class="text-button" data-go="products">Barchasini ko‘rish →</button>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Mahsulot</th><th>SKU</th><th>Kategoriya</th><th>Miqdor</th><th>Narx</th><th>Holat</th></tr></thead>
+              <tbody id="recentProducts"><tr><td colspan="6" class="empty">Hozircha mahsulot yo‘q.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="page hidden" id="productsPage">
+        <div class="page-heading">
+          <div><h1>Mahsulotlar</h1><p>Barcha mahsulotlaringizni boshqaring.</p></div>
+          <button class="primary-button" id="addProductButton">＋ Mahsulot qo‘shish</button>
+        </div>
+        <div class="filter-bar">
+          <input id="productSearch" type="search" placeholder="Nomi, SKU yoki shtrix-kod bo‘yicha qidirish...">
+          <select id="categoryFilter"><option value="">Barcha kategoriyalar</option></select>
+          <select id="stockFilter">
+            <option value="">Barcha holatlar</option>
+            <option value="available">Mavjud</option>
+            <option value="low">Kam qolgan</option>
+            <option value="out">Tugagan</option>
+          </select>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Mahsulot</th><th>SKU</th><th>Shtrix-kod</th><th>Kategoriya</th><th>Miqdor</th><th>Narx</th><th>Holat</th><th>Amallar</th></tr></thead>
+              <tbody id="productTable"></tbody>
+            </table>
+          </div>
+          <div class="table-footer" id="productCount">0 ta mahsulot</div>
+        </div>
+      </div>
+
+      <!-- CUSTOMERS -->
+      <div class="page hidden" id="customersPage">
+        <div class="page-heading">
+          <div><h1>Mijozlar</h1><p>Mijozlaringiz ma’lumotlarini boshqaring.</p></div>
+        </div>
+        <div class="panel">
+          <form id="customerForm" class="inline-form">
+            <input id="customerName" required placeholder="Mijoz ismi">
+            <input id="customerPhone" placeholder="Telefon raqami">
+            <input id="customerAddress" placeholder="Manzil">
+            <button class="primary-button" type="submit">＋ Mijoz qo‘shish</button>
+          </form>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Ism</th><th>Telefon</th><th>Manzil</th><th>Amallar</th></tr></thead>
+              <tbody id="customerTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPLIERS -->
+      <div class="page hidden" id="suppliersPage">
+        <div class="page-heading">
+          <div><h1>Yetkazib beruvchilar</h1><p>Ta’minotchilar ro‘yxatini boshqaring.</p></div>
+        </div>
+        <div class="panel">
+          <form id="supplierForm" class="inline-form">
+            <input id="supplierName" required placeholder="Kompaniya yoki ism">
+            <input id="supplierPhone" placeholder="Telefon raqami">
+            <input id="supplierAddress" placeholder="Manzil">
+            <button class="primary-button" type="submit">＋ Yetkazib beruvchi qo‘shish</button>
+          </form>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Nomi</th><th>Telefon</th><th>Manzil</th><th>Amallar</th></tr></thead>
+              <tbody id="supplierTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASH -->
+      <div class="page hidden" id="cashPage">
+        <div class="page-heading">
+          <div><h1>Kassa</h1><p>Savdo, xarid va xarajatlarni qayd eting.</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Bugungi savdo</span><div class="stat-number" id="cashSalesTotal">0 so‘m</div></div>
+          <div class="stat-card"><span>Bugungi xarid</span><div class="stat-number" id="cashPurchasesTotal">0 so‘m</div></div>
+          <div class="stat-card"><span>Bugungi xarajat</span><div class="stat-number" id="cashExpensesTotal">0 so‘m</div></div>
+          <div class="stat-card"><span>Sof pul farqi</span><div class="stat-number" id="cashNetTotal">0 so‘m</div></div>
+        </div>
+        <div class="panel">
+          <form id="cashForm" class="inline-form">
+            <select id="cashType" required>
+              <option value="sale">Savdo</option>
+              <option value="purchase">Xarid</option>
+              <option value="expense">Xarajat</option>
+            </select>
+            <input id="cashDescription" required placeholder="Izoh">
+            <input id="cashAmount" type="number" min="1" required placeholder="Summa (so‘m)">
+            <select id="cashMethod">
+              <option value="Naqd">Naqd</option>
+              <option value="Karta">Karta</option>
+            </select>
+            <button class="primary-button" type="submit">＋ Qayd etish</button>
+          </form>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Sana</th><th>Turi</th><th>Izoh</th><th>To‘lov turi</th><th>Summa</th></tr></thead>
+              <tbody id="cashTable"></tbody>
+            </table>
+          </div>
+        </div>
+        <button class="outline-button" id="closeDayButton" type="button">Kun yakunini ko‘rish</button>
+      </div>
+
+      <!-- DEBTS -->
+      <div class="page hidden" id="debtsPage">
+        <div class="page-heading">
+          <div><h1>Qarzdorlik</h1><p>Mijozlar qarzi va to‘lovlarini boshqaring.</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Jami qarzdorlik</span><div class="stat-number" id="totalDebt">0 so‘m</div></div>
+          <div class="stat-card"><span>To‘langan</span><div class="stat-number" id="paidDebt">0 so‘m</div></div>
+          <div class="stat-card"><span>Qolgan qarz</span><div class="stat-number" id="remainingDebt">0 so‘m</div></div>
+          <div class="stat-card"><span>Muddati o‘tgan</span><div class="stat-number" id="overdueDebt">0 so‘m</div></div>
+        </div>
+        <div class="panel">
+          <h3>Yangi qarzdorlik</h3>
+          <form id="debtForm" class="inline-form">
+            <select id="debtCustomer" required><option value="">Mijozni tanlang</option></select>
+            <input id="debtAmount" type="number" min="1" required placeholder="Qarz summasi">
+            <input id="debtDueDate" type="date">
+            <input id="debtDescription" placeholder="Izoh">
+            <button class="primary-button" type="submit">＋ Qarz qo‘shish</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Qarzga to‘lov kiritish</h3>
+          <form id="paymentForm" class="inline-form">
+            <select id="paymentDebt" required><option value="">Qarzdorlikni tanlang</option></select>
+            <input id="paymentAmount" type="number" min="1" required placeholder="To‘lov summasi">
+            <select id="paymentMethod"><option value="Naqd">Naqd</option><option value="Karta">Karta</option></select>
+            <button class="primary-button" type="submit">To‘lovni saqlash</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>SMS eslatma</h3>
+          <form id="smsForm" class="inline-form">
+            <select id="smsDebt" required><option value="">Qarzdorlikni tanlang</option></select>
+            <button class="outline-button" type="submit">SMS tayyorlash</button>
+          </form>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Mijoz</th><th>Qarz</th><th>To‘langan</th><th>Qoldiq</th><th>Muddat</th><th>Holat</th><th>Amallar</th></tr></thead>
+              <tbody id="debtTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div class="page hidden" id="reportsPage">
+        <div class="page-heading">
+          <div><h1>Hisobotlar</h1><p>Ombor va mahsulotlar bo‘yicha hisobot.</p></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><span>Mahsulotlar</span><div class="stat-number" id="reportProducts">0</div></div>
+          <div class="stat-card"><span>Jami qoldiq</span><div class="stat-number" id="reportStock">0</div></div>
+          <div class="stat-card"><span>Ombor qiymati</span><div class="stat-number" id="reportValue">0</div></div>
+          <div class="stat-card"><span>Kam qolganlar</span><div class="stat-number" id="reportLow">0</div></div>
+        </div>
+        <div class="panel">
+          <h3>Hisobot amallari</h3>
+          <button class="outline-button" id="exportButton">↓ Excel uchun CSV yuklash</button>
+          <button class="outline-button" id="backupButton">Zaxira nusxasini yuklash</button>
+        </div>
+      </div>
+
+      <!-- PLANS -->
+      <div class="page hidden" id="plansPage">
+        <div class="page-heading">
+          <div><h1>Tariflar</h1><p>Biznesingiz uchun mos tarifni tanlang.</p></div>
+        </div>
+        <div class="plans-grid">
+          <div class="panel plan-option">
+            <h2>Free</h2><h3>0 so‘m <small>/ oy</small></h3>
+            <p>Boshlash uchun</p>
+            <ul><li>50 ta mahsulot</li><li>1 ta ombor</li><li>1 ta foydalanuvchi</li><li>100 MB xotira</li></ul>
+            <button class="outline-button" data-plan="free">Tarifni tanlash</button>
+          </div>
+          <div class="panel plan-option">
+            <h2>Start</h2><h3>50 000 so‘m <small>/ oy</small></h3>
+            <p>Kichik biznes uchun</p>
+            <ul><li>500 ta mahsulot</li><li>2 ta ombor</li><li>2 ta foydalanuvchi</li><li>1 GB xotira</li></ul>
+            <button class="outline-button" data-plan="start">Tarifni tanlash</button>
+          </div>
+          <div class="panel plan-option">
+            <h2>Business</h2><h3>99 000 so‘m <small>/ oy</small></h3>
+            <p>O‘sayotgan biznes uchun</p>
+            <ul><li>5 000 ta mahsulot</li><li>5 ta ombor</li><li>5 ta foydalanuvchi</li><li>5 GB xotira</li></ul>
+            <button class="outline-button" data-plan="business">Tarifni tanlash</button>
+          </div>
+          <div class="panel plan-option">
+            <h2>Premium</h2><h3>200 000 so‘m <small>/ oy</small></h3>
+            <p>Katta biznes uchun</p>
+            <ul><li>Cheksiz mahsulot</li><li>20 ta ombor</li><li>20 ta foydalanuvchi</li><li>20 GB xotira</li><li>AI imkoniyatlari</li></ul>
+            <button class="primary-button" data-plan="premium">Tarifni tanlash</button>
+          </div>
+        </div>
+        <p>Tanlangan tarif hozircha demo rejimida saqlanadi. Haqiqiy to‘lov tizimi alohida backend va to‘lov provayderini talab qiladi.</p>
+        <p>Joriy tarif: <strong id="currentPlan">Free</strong></p>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="page hidden" id="settingsPage">
+        <div class="page-heading">
+          <div><h1>Sozlamalar</h1><p>Sandiq.uz sozlamalarini boshqaring.</p></div>
+        </div>
+        <div class="panel settings-panel">
+          <h3>Ko‘rinish</h3>
+          <p>Interfeys rangini tanlang.</p>
+          <button class="outline-button" id="settingsTheme">Dizaynni almashtirish</button>
+          <hr>
+          <h3>Ma’lumotlar</h3>
+          <p>Ma’lumotlaringiz zaxira nusxasini yuklab oling yoki tiklang.</p>
+          <button class="outline-button" id="settingsBackup">Zaxira nusxasini yuklash</button>
+          <label class="backup-upload">Zaxira nusxasini tiklash
+            <input type="file" id="restoreInput" accept=".json,application/json">
+          </label>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal hidden" id="productModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div><h2 id="productModalTitle">Mahsulot qo‘shish</h2><p>Mahsulot ma’lumotlarini kiriting.</p></div>
+      <button class="close-button" data-close="productModal">×</button>
+    </div>
+    <form id="productForm">
+      <input type="hidden" id="editProductId">
+      <div class="form-grid">
+        <label>Mahsulot nomi *
+          <input id="productName" required placeholder="Masalan: Samsung A55">
+        </label>
+        <label>SKU kodi
+          <input id="productSku" placeholder="SAN-001">
+        </label>
+        <label>Shtrix-kod
+          <input id="productBarcode" placeholder="Shtrix-kod">
+        </label>
+        <label>Kategoriya
+          <input id="productCategory" list="categoryOptions" placeholder="Elektronika">
+          <datalist id="categoryOptions"></datalist>
+        </label>
+        <label>Brend
+          <input id="productBrand" placeholder="Samsung">
+        </label>
+        <label>O‘lchov birligi
+          <select id="productUnit">
+            <option value="dona">Dona</option><option value="kg">Kg</option><option value="litr">Litr</option><option value="metr">Metr</option><option value="quti">Quti</option>
+          </select>
+        </label>
+        <label>Miqdori *
+          <input id="productQuantity" type="number" min="0" required value="0">
+        </label>
+        <label>Minimal qoldiq
+          <input id="productMinimum" type="number" min="0" value="5">
+        </label>
+        <label>Tannarxi (so‘m) *
+          <input id="productCost" type="number" min="0" required placeholder="0">
+        </label>
+        <label>Sotuv narxi (so‘m) *
+          <input id="productPrice" type="number" min="0" required placeholder="0">
+        </label>
+        <label>Partiya raqami
+          <input id="productBatch" placeholder="PART-001">
+        </label>
+        <label>Yaroqlilik muddati
+          <input id="productExpiry" type="date">
+        </label>
+        <label class="full-width">Mahsulot rasmi
+          <input id="productImage" type="file" accept="image/*">
+        </label>
+        <label class="full-width">Tavsif
+          <textarea id="productDescription" rows="3" placeholder="Mahsulot haqida..."></textarea>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="outline-button" data-close="productModal">Bekor qilish</button>
+        <button type="submit" class="primary-button">Saqlash</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal hidden" id="profileModal">
+  <div class="modal-card profile-modal">
+    <div class="modal-header">
+      <div><h2>Mening profilim</h2><p>Shaxsiy ma’lumotlaringizni boshqaring.</p></div>
+      <button class="close-button" data-close="profileModal">×</button>
+    </div>
+    <form id="profileForm">
+      <div class="profile-preview">
+        <div class="avatar profile-avatar" id="profileAvatar">J</div>
+        <div><strong id="profilePreviewName">Administrator</strong><small>Super Admin</small></div>
+      </div>
+      <label>Ism va familiya
+        <input id="profileName" required>
+      </label>
+      <label>Email manzil
+        <input id="profileEmail" type="email" required>
+      </label>
+      <label>Telefon raqam
+        <input id="profilePhone" type="tel" placeholder="+998">
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="outline-button" data-close="profileModal">Bekor qilish</button>
+        <button type="submit" class="primary-button">Saqlash</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- JAVASCRIPT -->
+<script src="app.js"></script>
+</body>
+</html>
+
